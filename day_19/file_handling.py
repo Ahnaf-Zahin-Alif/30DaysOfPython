@@ -3,135 +3,135 @@ from collections import Counter
 import os
 import re
 import csv
-# def count_lines_words(file_path):
-#     with open(file_path , 'r' , encoding='utf-8') as f:
-#         text = f.read()
+def count_lines_words(file_path):
+    with open(file_path , 'r' , encoding='utf-8') as f:
+        text = f.read()
 
-#     lines = text.splitlines()
-#     words = text.split()
-#     return len(lines) , len(words)
-
-
-
-# print(count_lines_words('./data/obama.txt'))
-# print(count_lines_words('./data/michelle.txt'))
-# print(count_lines_words('./data/trump.txt'))
-# print(count_lines_words('./data/melina.txt'))
+    lines = text.splitlines()
+    words = text.split()
+    return len(lines) , len(words)
 
 
 
-# def most_spoken_language(file_path , limit):
-#     with open(file_path , 'r' , encoding='utf-8') as f:
-#         data = json.load(f)
-
-#     all_lang =[]
-#     for country in data:
-#         all_lang.extend(country['languages'])
-
-#     return Counter(all_lang).most_common(limit)
-
-
-# print(most_spoken_language('./data/countries_data.json' , 10))
+print(count_lines_words('./data/obama.txt'))
+print(count_lines_words('./data/michelle.txt'))
+print(count_lines_words('./data/trump.txt'))
+print(count_lines_words('./data/melina.txt'))
 
 
 
-# def most_populated(file_path , limit):
-#     with open(file_path , 'r' , encoding='utf-8') as f:
-#         data = json.load(f)
+def most_spoken_language(file_path , limit):
+    with open(file_path , 'r' , encoding='utf-8') as f:
+        data = json.load(f)
 
-#     sorted_population = sorted(
-#         data , key=lambda item : item['population'], reverse=True
-#     )
+    all_lang =[]
+    for country in data:
+        all_lang.extend(country['languages'])
 
-#     return [
-#         {'country': item['name'] , 'population': item['population'] } for item in sorted_population[:limit]
-#     ]    
+    return Counter(all_lang).most_common(limit)
 
 
-# print(most_populated('./data/countries_data.json' , 10))
+print(most_spoken_language('./data/countries_data.json' , 10))
 
 
 
-# def extract_emails(file_path):
-#     emails = []
-#     with open(file_path , 'r' , encoding='utf-8') as f:
-#         for line in f:
-#             if line.startswith('From:'):
-#                 email = line.split()[1]
-#                 emails.append(email)
-#     return emails
+def most_populated(file_path , limit):
+    with open(file_path , 'r' , encoding='utf-8') as f:
+        data = json.load(f)
 
-# print(extract_emails('./data/email_exchanges_big.txt'))
+    sorted_population = sorted(
+        data , key=lambda item : item['population'], reverse=True
+    )
+
+    return [
+        {'country': item['name'] , 'population': item['population'] } for item in sorted_population[:limit]
+    ]    
 
 
-# def find_most_common_words(source , limit):
-#     if os.path.isfile(source):
-#         with open(source , 'r' , encoding='utf-8') as f:
-#             text = f.read()
-#         words = text.split()
-#         return [
-#             (count , word) for word , count in Counter(words).most_common(limit)
-#         ] 
+print(most_populated('./data/countries_data.json' , 10))
+
+
+
+def extract_emails(file_path):
+    emails = []
+    with open(file_path , 'r' , encoding='utf-8') as f:
+        for line in f:
+            if line.startswith('From:'):
+                email = line.split()[1]
+                emails.append(email)
+    return emails
+
+print(extract_emails('./data/email_exchanges_big.txt'))
+
+
+def find_most_common_words(source , limit):
+    if os.path.isfile(source):
+        with open(source , 'r' , encoding='utf-8') as f:
+            text = f.read()
+        words = text.split()
+        return [
+            (count , word) for word , count in Counter(words).most_common(limit)
+        ] 
         
-#     else:
-#         text = source
-#         words = text.split()
-#         return[
-#             (count , word) for word , count in Counter(words).most_common(limit)
-#         ]
+    else:
+        text = source
+        words = text.split()
+        return[
+            (count , word) for word , count in Counter(words).most_common(limit)
+        ]
 
-# print(find_most_common_words('./data/obama.txt' , 10))
-# print(find_most_common_words('I LOVE SABIHA' , 10))
+print(find_most_common_words('./data/obama.txt' , 10))
+print(find_most_common_words('I LOVE SABIHA' , 10))
 
-# def clean_text(source):
-#     if os.path.isfile(source):
-#         with open(source , 'r' , encoding='utf-8') as f:
-#             text = f.read()
-#         cleaned = re.sub(r'[^a-zA-Z\s]' , '' , text)
-#         return re.sub(r'\s+' , ' ' , cleaned).strip().lower()
-#     else:
-#          text = source
-#          cleaned = re.sub(r'[^a-zA-Z\s]' , '' , text)
-#          return re.sub(r'\s+' , ' ' , cleaned).strip().lower()
+def clean_text(source):
+    if os.path.isfile(source):
+        with open(source , 'r' , encoding='utf-8') as f:
+            text = f.read()
+        cleaned = re.sub(r'[^a-zA-Z\s]' , '' , text)
+        return re.sub(r'\s+' , ' ' , cleaned).strip().lower()
+    else:
+         text = source
+         cleaned = re.sub(r'[^a-zA-Z\s]' , '' , text)
+         return re.sub(r'\s+' , ' ' , cleaned).strip().lower()
      
      
-# def remove_support_words(text):    
-#      stop_words = {'the' , 'and' , 'is' , 'a' , 'to' , 'of' , 'in' }
-#      splitted = text.split()
-#      return [
-#          word for word in splitted if word not in stop_words
-#      ]
+def remove_support_words(text):    
+     stop_words = {'the' , 'and' , 'is' , 'a' , 'to' , 'of' , 'in' }
+     splitted = text.split()
+     return [
+         word for word in splitted if word not in stop_words
+     ]
      
 
-# def similar_text(source1 , source2):
-#     words1 = remove_support_words(clean_text(source1))
-#     words2 = remove_support_words(clean_text(source2))
+def similar_text(source1 , source2):
+    words1 = remove_support_words(clean_text(source1))
+    words2 = remove_support_words(clean_text(source2))
 
-#     set1 = set(words1)
-#     set2 = set(words2)
+    set1 = set(words1)
+    set2 = set(words2)
 
-#     if not(set1 | set2):
-#         return 0.0
+    if not(set1 | set2):
+        return 0.0
 
-#     return len(set1 & set2) / len(set1 | set2)
-
-
-# print(similar_text("./data/michelle.txt", "./data/melina.txt"))
+    return len(set1 & set2) / len(set1 | set2)
 
 
-
-# def most_repeated_words(file_path , limit):
-#     with open(file_path , 'r' , encoding='utf-8') as f:
-#         text = f.read()
-
-#     words = re.findall(r'\w+' , text.lower())
-
-#     return[
-#         (count , word) for word , count in Counter(words).most_common(limit) 
-#     ]
+print(similar_text("./data/michelle.txt", "./data/melina.txt"))
 
 
-# print(most_repeated_words('./data/romeo_and_juliet.txt' , 10))
+
+def most_repeated_words(file_path , limit):
+    with open(file_path , 'r' , encoding='utf-8') as f:
+        text = f.read()
+
+    words = re.findall(r'\w+' , text.lower())
+
+    return[
+        (count , word) for word , count in Counter(words).most_common(limit) 
+    ]
+
+
+print(most_repeated_words('./data/romeo_and_juliet.txt' , 10))
 
 def count_hacker_news(file_path):
     python_count = 0
